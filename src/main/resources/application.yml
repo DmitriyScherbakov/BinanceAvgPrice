@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: binance-avg-price
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/prices}
+    username: ${DB_USERNAME:prices}
+    password: ${DB_PASSWORD:prices}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+binance:
+  api:
+    base-url: ${BINANCE_API_BASE_URL:https://api.binance.com}
+    symbol: ${BINANCE_SYMBOL:BNBUSDT}
+
+app:
+  # Интервал опроса Binance, ISO-8601 duration: PT30S, PT1M, PT2H...
+  poll-interval: ${BINANCE_POLL_INTERVAL:PT30S}
+
+logging:
+  level:
+    root: INFO
