@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.web.dto;
+package com.scherbakovdmitriy.binanceavgprice.web.dto;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -6,7 +6,6 @@ import java.time.ZoneOffset;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.scherbakovdmitriy.binanceavgprice.domain.Trend;
-
 
 public record TrendResponse(
         String symbol,
@@ -20,4 +19,3 @@ public record TrendResponse(
         return new TrendResponse(symbol, start, end, trend);
     }
 }
-

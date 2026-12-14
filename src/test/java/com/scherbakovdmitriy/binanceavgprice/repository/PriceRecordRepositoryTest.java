@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.repository;
+package com.scherbakovdmitriy.binanceavgprice.repository;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -19,7 +19,6 @@ import org.springframework.data.domain.PageRequest;
 import org.testcontainers.containers.PostgreSQLContainer;
 import org.testcontainers.junit.jupiter.Container;
 import org.testcontainers.junit.jupiter.Testcontainers;
-
 
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = Replace.NONE)
@@ -118,4 +117,3 @@ class PriceRecordRepositoryTest {
                 "BNBUSDT", at("2026-01-01T10:00:00Z"), at("2026-01-01T10:01:00Z"))).isNull();
     }
 }
-

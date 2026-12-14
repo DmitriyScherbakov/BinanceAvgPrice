@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.scheduler;
+package com.scherbakovdmitriy.binanceavgprice.scheduler;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.never;
@@ -69,4 +69,3 @@ class PricePollingSchedulerTest {
         verify(priceService, never()).recordPrice(any(), any());
     }
 }
-

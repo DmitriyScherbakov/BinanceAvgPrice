@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.service;
+package com.scherbakovdmitriy.binanceavgprice.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -62,4 +62,3 @@ class TrendCalculatorTest {
         assertThat(calculator.calculate(List.of())).isEqualTo(Trend.FLAT);
     }
 }
-

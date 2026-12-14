@@ -1,9 +1,7 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.domain;
-
+package com.scherbakovdmitriy.binanceavgprice.domain;
 
 public enum Trend {
     UPWARD,
     DOWNWARD,
     FLAT
 }
-

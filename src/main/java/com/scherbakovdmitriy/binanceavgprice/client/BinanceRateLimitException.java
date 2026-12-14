@@ -1,7 +1,6 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.client;
+package com.scherbakovdmitriy.binanceavgprice.client;
 
 import java.time.Duration;
-
 
 public class BinanceRateLimitException extends RuntimeException {
 
@@ -12,11 +11,8 @@ public class BinanceRateLimitException extends RuntimeException {
         this.retryAfter = retryAfter;
     }
 
-    
     public Duration retryAfter() {
         return retryAfter;
     }
 
-
 }
-

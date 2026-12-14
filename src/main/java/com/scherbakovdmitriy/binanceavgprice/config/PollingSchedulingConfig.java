@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.config;
+package com.scherbakovdmitriy.binanceavgprice.config;
 
 import java.time.Duration;
 
@@ -9,7 +9,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.SchedulingConfigurer;
 import org.springframework.scheduling.config.IntervalTask;
 import org.springframework.scheduling.config.ScheduledTaskRegistrar;
-
 
 @Configuration
 public class PollingSchedulingConfig implements SchedulingConfigurer {
@@ -29,4 +28,3 @@ public class PollingSchedulingConfig implements SchedulingConfigurer {
         registrar.addFixedDelayTask(new IntervalTask(scheduler::poll, pollInterval));
     }
 }
-

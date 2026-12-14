@@ -1,9 +1,8 @@
-﻿package com.scherbakovdmitriy.binanceavgprice;
+package com.scherbakovdmitriy.binanceavgprice;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableScheduling;
-
 
 @SpringBootApplication
 @EnableScheduling
@@ -13,4 +12,3 @@ public class BinanceAvgPriceApplication {
         SpringApplication.run(BinanceAvgPriceApplication.class, args);
     }
 }
-

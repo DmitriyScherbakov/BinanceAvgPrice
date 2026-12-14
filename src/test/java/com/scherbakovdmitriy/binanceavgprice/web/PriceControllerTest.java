@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.web;
+package com.scherbakovdmitriy.binanceavgprice.web;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -104,4 +104,3 @@ class PriceControllerTest {
                 .andExpect(status().isBadRequest());
     }
 }
-

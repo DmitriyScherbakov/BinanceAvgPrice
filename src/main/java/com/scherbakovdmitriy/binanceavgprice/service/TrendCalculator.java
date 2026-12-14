@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.service;
+package com.scherbakovdmitriy.binanceavgprice.service;
 
 import java.util.List;
 
@@ -7,14 +7,11 @@ import com.scherbakovdmitriy.binanceavgprice.domain.Trend;
 
 import org.springframework.stereotype.Component;
 
-
 @Component
 public class TrendCalculator {
 
-    
     private static final double FLAT_THRESHOLD = 0.001;
 
-    
     public Trend calculate(List<PriceRecord> records) {
         if (records.size() < 2) {
             return Trend.FLAT;
@@ -61,4 +58,3 @@ public class TrendCalculator {
         return Trend.FLAT;
     }
 }
-

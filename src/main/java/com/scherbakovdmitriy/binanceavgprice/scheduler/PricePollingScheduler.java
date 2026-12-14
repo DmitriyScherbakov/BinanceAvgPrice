@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.scheduler;
+package com.scherbakovdmitriy.binanceavgprice.scheduler;
 
 import java.time.Duration;
 
@@ -13,7 +13,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Component;
-
 
 @Component
 public class PricePollingScheduler {
@@ -33,7 +32,6 @@ public class PricePollingScheduler {
         this.symbol = symbol;
     }
 
-    
     public void poll() {
         try {
             AvgPriceResponse response = binanceClient.fetchAveragePrice(symbol);
@@ -50,7 +48,6 @@ public class PricePollingScheduler {
         }
     }
 
-    
     private static void sleep(Duration duration) {
         if (duration.isZero() || duration.isNegative()) {
             return;
@@ -63,4 +60,3 @@ public class PricePollingScheduler {
         }
     }
 }
-

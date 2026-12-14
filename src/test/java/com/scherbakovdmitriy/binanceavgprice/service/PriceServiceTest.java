@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.service;
+package com.scherbakovdmitriy.binanceavgprice.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -25,6 +25,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 
 @ExtendWith(MockitoExtension.class)
 class PriceServiceTest {
@@ -84,10 +86,22 @@ class PriceServiceTest {
     @Test
     void pageIsDelegatedToRepository() {
         Page<PriceRecord> page = Page.empty();
-        when(repository.findBySymbolAndFetchedAtBetweenOrderByFetchedAtAsc("BNBUSDT", FROM, TO, PageRequest.of(0, 20)))
+        PageRequest sorted = PageRequest.of(0, 20, Sort.by(Sort.Direction.ASC, "fetchedAt"));
+        when(repository.findBySymbolAndFetchedAtBetweenOrderByFetchedAtAsc("BNBUSDT", FROM, TO, sorted))
                 .thenReturn(page);
 
         assertThat(service.getPage("BNBUSDT", FROM, TO, PageRequest.of(0, 20))).isSameAs(page);
+    }
+
+    @Test
+    void pageIgnoresClientSortAndUsesFetchedAtAsc() {
+        Page<PriceRecord> page = Page.empty();
+        PageRequest expected = PageRequest.of(1, 5, Sort.by(Sort.Direction.ASC, "fetchedAt"));
+        Pageable clientPage = PageRequest.of(1, 5, Sort.by(Sort.Direction.DESC, "price"));
+        when(repository.findBySymbolAndFetchedAtBetweenOrderByFetchedAtAsc("BNBUSDT", FROM, TO, expected))
+                .thenReturn(page);
+
+        assertThat(service.getPage("BNBUSDT", FROM, TO, clientPage)).isSameAs(page);
     }
 
     @Test
@@ -127,4 +141,3 @@ class PriceServiceTest {
                 .isInstanceOf(NoPriceDataException.class);
     }
 }
-

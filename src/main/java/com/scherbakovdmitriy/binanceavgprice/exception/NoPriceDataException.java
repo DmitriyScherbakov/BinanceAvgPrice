@@ -1,5 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.exception;
-
+package com.scherbakovdmitriy.binanceavgprice.exception;
 
 public class NoPriceDataException extends RuntimeException {
 
@@ -7,4 +6,3 @@ public class NoPriceDataException extends RuntimeException {
         super(message);
     }
 }
-

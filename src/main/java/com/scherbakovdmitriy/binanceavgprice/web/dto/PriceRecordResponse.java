@@ -1,9 +1,8 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.web.dto;
+package com.scherbakovdmitriy.binanceavgprice.web.dto;
 
 import java.time.Instant;
 
 import com.scherbakovdmitriy.binanceavgprice.domain.PriceRecord;
-
 
 public record PriceRecordResponse(String symbol, String price, Instant fetchedAt) {
 
@@ -14,4 +13,3 @@ public record PriceRecordResponse(String symbol, String price, Instant fetchedAt
                 record.getFetchedAt());
     }
 }
-

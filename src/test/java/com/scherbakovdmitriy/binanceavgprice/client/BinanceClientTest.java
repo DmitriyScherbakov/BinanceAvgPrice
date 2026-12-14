@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.client;
+package com.scherbakovdmitriy.binanceavgprice.client;
 
 import com.github.tomakehurst.wiremock.WireMockServer;
 import org.junit.jupiter.api.AfterAll;
@@ -16,7 +16,6 @@ import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static com.github.tomakehurst.wiremock.core.WireMockConfiguration.wireMockConfig;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 
 class BinanceClientTest {
 
@@ -106,4 +105,3 @@ class BinanceClientTest {
                         .isEqualTo(Duration.ofSeconds(120)));
     }
 }
-

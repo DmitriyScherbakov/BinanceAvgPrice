@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.client;
+package com.scherbakovdmitriy.binanceavgprice.client;
 
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
@@ -6,7 +6,6 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 import java.time.Duration;
-
 
 @Component
 public class BinanceClient {
@@ -17,7 +16,6 @@ public class BinanceClient {
         this.restClient = restClient;
     }
 
-    
     public AvgPriceResponse fetchAveragePrice(String symbol) {
         return restClient.get()
                 .uri("/api/v3/avgPrice?symbol={symbol}", symbol)
@@ -32,7 +30,6 @@ public class BinanceClient {
                 .body(AvgPriceResponse.class);
     }
 
-    
     private static Duration parseRetryAfter(String header) {
         if (header == null || header.isBlank()) {
             return Duration.ofSeconds(60);
@@ -45,4 +42,3 @@ public class BinanceClient {
         }
     }
 }
-

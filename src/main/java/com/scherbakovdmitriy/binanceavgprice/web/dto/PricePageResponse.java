@@ -1,11 +1,10 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.web.dto;
+package com.scherbakovdmitriy.binanceavgprice.web.dto;
 
 import java.util.List;
 
 import com.scherbakovdmitriy.binanceavgprice.domain.PriceRecord;
 
 import org.springframework.data.domain.Page;
-
 
 public record PricePageResponse(
         List<PriceRecordResponse> items, int page, int size, long totalElements, boolean hasNext) {
@@ -20,4 +19,3 @@ public record PricePageResponse(
                 page.hasNext());
     }
 }
-

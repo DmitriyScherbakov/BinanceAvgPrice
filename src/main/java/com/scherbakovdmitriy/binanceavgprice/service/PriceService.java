@@ -1,4 +1,4 @@
-﻿package com.scherbakovdmitriy.binanceavgprice.service;
+package com.scherbakovdmitriy.binanceavgprice.service;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -12,15 +12,15 @@ import com.scherbakovdmitriy.binanceavgprice.exception.NoPriceDataException;
 import com.scherbakovdmitriy.binanceavgprice.repository.PriceRecordRepository;
 
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 
 @Service
 public class PriceService {
 
-    
     private static final int PRICE_SCALE = 10;
 
     private final PriceRecordRepository repository;
@@ -31,7 +31,6 @@ public class PriceService {
         this.trendCalculator = trendCalculator;
     }
 
-    
     @Transactional
     public PriceRecord recordPrice(String symbol, AvgPriceResponse response) {
         if (response == null || response.price() == null || response.price().isBlank()) {
@@ -41,14 +40,12 @@ public class PriceService {
         return repository.save(new PriceRecord(symbol, price, Instant.now()));
     }
 
-    
     @Transactional(readOnly = true)
     public PriceRecord getLatest(String symbol) {
         return repository.findTopBySymbolOrderByFetchedAtDesc(symbol)
                 .orElseThrow(() -> new NoPriceDataException("??? ?????? ?? ???? " + symbol));
     }
 
-    
     @Transactional(readOnly = true)
     public BigDecimal getAveragePrice(String symbol, Instant from, Instant to) {
         validateRange(from, to);
@@ -59,14 +56,16 @@ public class PriceService {
         return average.setScale(PRICE_SCALE, RoundingMode.HALF_UP);
     }
 
-    
     @Transactional(readOnly = true)
     public Page<PriceRecord> getPage(String symbol, Instant from, Instant to, Pageable pageable) {
         validateRange(from, to);
-        return repository.findBySymbolAndFetchedAtBetweenOrderByFetchedAtAsc(symbol, from, to, pageable);
+        Pageable sorted = PageRequest.of(
+                pageable.getPageNumber(),
+                pageable.getPageSize(),
+                Sort.by(Sort.Direction.ASC, "fetchedAt"));
+        return repository.findBySymbolAndFetchedAtBetweenOrderByFetchedAtAsc(symbol, from, to, sorted);
     }
 
-    
     @Transactional(readOnly = true)
     public Trend getTrend(String symbol, Instant from, Instant to) {
         validateRange(from, to);
@@ -78,7 +77,6 @@ public class PriceService {
         return trendCalculator.calculate(records);
     }
 
-    
     private static void validateRange(Instant from, Instant to) {
         if (from == null || to == null) {
             throw new IllegalArgumentException("from ? to ???????????");
@@ -88,4 +86,3 @@ public class PriceService {
         }
     }
 }
-
